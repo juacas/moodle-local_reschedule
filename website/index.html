@@ -11,6 +11,12 @@
   <title>Activity Rescheduler · Moodle</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MPCR233K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -138,7 +144,20 @@
     </section>
   </main>
 
-  <footer class="site-footer section-shell"><div class="brand"><img src="assets/icon.svg" alt="" width="30" height="30"><span>Activity Rescheduler</span></div><p>Open source scheduling tools for Moodle.</p><div class="footer-links"><a href="https://github.com/juacas/moodle-local_reschedule">GitHub</a><a href="https://github.com/juacas/moodle-local_reschedule/issues">Issues</a><a href="es/">Español</a><span>GPLv3+</span></div></footer>
+  <footer class="site-footer">
+    <div class="section-shell">
+      <div class="footer-content">
+        <div class="footer-intro">
+          <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="38" height="38"><span>Activity Rescheduler</span></a>
+          <p>Open source Moodle planning tools developed at the University of Valladolid.</p>
+        </div>
+        <nav class="footer-column" aria-label="Contents"><h2>Contents</h2><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#effort">Effort chart</a><a href="#integration">Plugin integration</a></nav>
+        <nav class="footer-column" aria-label="Resources"><h2>Resources</h2><a href="#install">Install</a><a href="https://github.com/juacas/moodle-local_reschedule#readme">Documentation</a><a href="https://github.com/juacas/moodle-local_reschedule">GitHub</a><a href="https://github.com/juacas/moodle-local_reschedule/issues">Issues</a><a href="es/">Español</a></nav>
+      </div>
+      <div class="partner-row" aria-label="Institutions"><span class="partner-logo"><img src="assets/logo-cuatricromia-negativo.png" alt="Universidad de Valladolid" loading="lazy"></span><span class="partner-logo"><img src="assets/eduvalab-logo.png" alt="EdUVALab" loading="lazy"></span></div>
+      <div class="footer-bottom"><span>© Activity Rescheduler · Universidad de Valladolid</span><span>Open source · GPLv3+ · Moodle local plugin</span></div>
+    </div>
+  </footer>
   <script src="script.js"></script>
 </body>
 </html>
