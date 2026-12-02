@@ -29,8 +29,8 @@ if (interface_exists('behat_session_interface')) {
     $behatinterface = new ReflectionClass('behat_session_interface');
     $moodleroot = dirname($behatinterface->getFileName(), 4);
     require_once($moodleroot . '/lib/behat/behat_base.php');
-} else if (!empty($GLOBALS['CFG']->dirroot)) {
-    require_once($GLOBALS['CFG']->dirroot . '/lib/behat/behat_base.php');
+} else if (!empty($CFG->dirroot)) {
+    require_once($CFG->dirroot . '/lib/behat/behat_base.php');
 } else {
     require_once(__DIR__ . '/../../../../lib/behat/behat_base.php');
 }

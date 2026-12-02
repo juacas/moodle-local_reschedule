@@ -16,6 +16,9 @@
 
 namespace local_reschedule;
 
+// Moodle 4.5's coding standard does not recognise PHPUnit coverage attributes.
+// phpcs:disable moodle.PHPUnit.TestCaseCovers.Missing
+
 use advanced_testcase;
 use local_reschedule\adapter\community\quest_adapter;
 
@@ -31,6 +34,18 @@ use local_reschedule\adapter\community\quest_adapter;
 #[\PHPUnit\Framework\Attributes\CoversClass(manager::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(adapter_manager::class)]
 final class quest_effort_test extends advanced_testcase {
+    /**
+     * Skip integration tests when the optional Quest release cannot create fixtures.
+     */
+    protected function setUp(): void {
+        global $CFG;
+
+        parent::setUp();
+        if (!is_readable($CFG->dirroot . '/mod/quest/tests/generator/lib.php')) {
+            $this->markTestSkipped('Installed mod_quest does not provide a PHPUnit data generator.');
+        }
+    }
+
     /**
      * The adapter supplied by mod_quest takes precedence over the bundled fallback.
      */

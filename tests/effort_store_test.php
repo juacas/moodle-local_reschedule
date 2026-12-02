@@ -16,6 +16,9 @@
 
 namespace local_reschedule;
 
+// Moodle 4.5's coding standard does not recognise PHPUnit coverage attributes.
+// phpcs:disable moodle.PHPUnit.TestCaseCovers.Missing
+
 /**
  * Tests durable effort storage and orphan handling.
  *

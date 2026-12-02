@@ -16,6 +16,9 @@
 
 namespace local_reschedule;
 
+// Moodle 4.5's coding standard does not recognise PHPUnit coverage attributes.
+// phpcs:disable moodle.PHPUnit.TestCaseCovers.Missing
+
 use local_reschedule\adapter\core\assign_adapter;
 use local_reschedule\adapter\core\choice_adapter;
 use local_reschedule\adapter\core\forum_adapter;

@@ -1,4 +1,4 @@
-@local @local_reschedule
+@local @local_reschedule @javascript
 Feature: Access the course rescheduler and workload report
   In order to inspect and change a course schedule safely
   As a user with the appropriate course permissions
@@ -29,7 +29,6 @@ Feature: Access the course rescheduler and workload report
     And I should see "Planned assignment" in the "#reschedule-table" "css_element"
     And "#reschedule-page-root[data-editing='0']" "css_element" should exist
 
-  @javascript
   Scenario: A teacher can force edit mode and the timeline is initialised
     Given I log in as "teacher1"
     When I open the editable rescheduler for course "C1"

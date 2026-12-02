@@ -113,8 +113,8 @@ class weekifier {
 
             $cm = $modinfo->get_cm($cmid);
             if (
-                method_exists(\course_modinfo::class, 'is_mod_type_visible_on_course') &&
-                    !\course_modinfo::is_mod_type_visible_on_course($cm->modname)
+                defined('FEATURE_CAN_DISPLAY') &&
+                    !plugin_supports('mod', $cm->modname, constant('FEATURE_CAN_DISPLAY'), true)
             ) {
                 $result['skipped']['unsupported']++;
                 continue;
