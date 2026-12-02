@@ -16,6 +16,8 @@
 
 namespace local_reschedule;
 
+use local_reschedule\external\save_efforts;
+
 /**
  * Tests effort update permissions.
  *
@@ -23,6 +25,7 @@ namespace local_reschedule;
  * @copyright  2026 Juan Pablo de Castro
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(save_efforts::class)]
 final class save_efforts_external_test extends \advanced_testcase {
     /**
      * An effort update requires manage-activities permission on its module.

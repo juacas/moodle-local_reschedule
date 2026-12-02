@@ -167,6 +167,52 @@ class kuet_adapter extends base_adapter {
     }
 
     /**
+     * Update a KUET session using the best public module API available.
+     *
+     * Recent KUET versions expose update_session_schedule() on their facade.
+     * Older supported versions only expose the model's save_session() method,
+     * so pass that API a complete copy of the session to avoid resetting any
+     * unrelated settings.
+     *
+     * @param object $kuetapi KUET module API.
+     * @param object $session KUET session returned by the module API.
+     * @param int $newstart New start timestamp.
+     * @param int $newend New end timestamp.
+     * @return bool Whether the session was updated.
+     */
+    protected function update_session_schedule(
+        object $kuetapi,
+        object $session,
+        int $newstart,
+        int $newend
+    ): bool {
+        $sessionid = (int)$session->get('id');
+        if (method_exists($kuetapi, 'update_session_schedule')) {
+            return $kuetapi->update_session_schedule($sessionid, $newstart, $newend);
+        }
+
+        $sessionsclass = \mod_kuet\models\sessions::class;
+        if (
+            !class_exists($sessionsclass) || !method_exists($sessionsclass, 'save_session') ||
+                !method_exists($session, 'to_record')
+        ) {
+            return false;
+        }
+
+        $data = $session->to_record();
+        $data->sessionid = $sessionid;
+        $data->startdate = $newstart;
+        $data->enddate = $newend;
+        $data->timemodified = time();
+        $data->automaticstart = $newstart > 0 && $newend > 0 ? 1 : 0;
+        if ((int)$session->get('status') === $sessionsclass::SESSION_FINISHED && $newstart > time()) {
+            $data->status = $sessionsclass::SESSION_ACTIVE;
+        }
+
+        return $sessionsclass::save_session($data) === $sessionid;
+    }
+
+    /**
      * Build the derived date range of each KUET activity in a course.
      *
      * KUET stores dates on its sessions rather than on the activity record.
@@ -281,8 +327,9 @@ class kuet_adapter extends base_adapter {
             if (!$kuetapi || !$session || !$session->is_programmed_mode()) {
                 return;
             }
-
-            $kuetapi->update_session_schedule((int)$session->get('id'), $newstart, $newend);
+            if (!$this->update_session_schedule($kuetapi, $session, $newstart, $newend)) {
+                throw new \coding_exception('The installed mod_kuet version cannot update session schedules.');
+            }
 
             // Trigger core cm update so caches and completion reflect the change.
             $cm = $this->get_cm('kuet', (int)$session->get('kuetid'));

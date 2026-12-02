@@ -26,7 +26,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_reschedule';
-$plugin->version = 2026110503;
-$plugin->requires = 2024100100;
+$plugin->version = 2026120200;
+$plugin->requires = 2024100700; // Moodle 4.5 and later.
 $plugin->maturity = MATURITY_RC;
 $plugin->release = '1.2.5';

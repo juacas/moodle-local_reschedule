@@ -81,11 +81,13 @@ class weekifier {
         foreach ($parents as $cmid => $item) {
             // Moodle marks the course's special Announcements forum with
             // type=news. Its position is managed by the course, not Weekify.
-            if ($item['table'] === 'forum' && $DB->record_exists('forum', [
+            if (
+                $item['table'] === 'forum' && $DB->record_exists('forum', [
                     'id' => (int)$item['recordid'],
                     'course' => (int)$course->id,
                     'type' => 'news',
-                ])) {
+                ])
+            ) {
                 $result['skipped']['unsupported']++;
                 continue;
             }
@@ -168,6 +170,9 @@ class weekifier {
                 debugging('Could not weekify course module ' . $move['cmid'] . ': ' . $e->getMessage(), DEBUG_DEVELOPER);
                 $failed++;
             }
+        }
+        if ($moved > 0) {
+            course_items_cache::invalidate((int)$course->id);
         }
         return ['moved' => $moved, 'failed' => $failed, 'skipped' => $plan['skipped']];
     }

@@ -36,6 +36,9 @@ final class attendance_adapter_test extends \advanced_testcase {
 
         $this->resetAfterTest();
         $this->setAdminUser();
+        if (!file_exists($CFG->dirroot . '/mod/attendance/classes/attendance_webservices_handler.php')) {
+            $this->markTestSkipped('Installed mod_attendance does not expose its session webservices handler.');
+        }
         require_once($CFG->dirroot . '/mod/attendance/classes/structure.php');
         require_once($CFG->dirroot . '/mod/attendance/classes/attendance_webservices_handler.php');
         $course = $this->getDataGenerator()->create_course(['startdate' => time() - DAYSECS]);
