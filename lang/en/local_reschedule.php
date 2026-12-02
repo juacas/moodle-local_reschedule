@@ -219,6 +219,7 @@ $string['pluginname'] = 'Activity Rescheduler';
 $string['privacy:metadata'] = 'The Activity Rescheduler does not store personal data. Changes to activity dates are stored by their activity modules.';
 $string['readonlynotice'] = 'Read-only view. Turn on Edit mode to reschedule activities.';
 $string['reschedule'] = 'Reschedule activities';
+$string['reschedule:viewglobalreport'] = 'View the cross-course student workload report';
 $string['rescheduledesc'] = 'Drag activities or adjust their start and end dates within the course timeframe.';
 $string['reschedulefromdatefield'] = 'Open this activity in Reschedule';
 $string['reschedulemodule'] = 'Reschedule this {$a}';

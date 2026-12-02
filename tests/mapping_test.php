@@ -26,6 +26,7 @@ use advanced_testcase;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(mapping::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(mapping_discovery::class)]
 final class mapping_test extends advanced_testcase {
     public function test_json_rules_cover_hierarchy_milestones_and_constraints(): void {
         $raw = json_encode([

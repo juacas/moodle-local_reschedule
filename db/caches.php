@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Cache definitions for local_reschedule.
+ * Cache definitions.
  *
  * @package    local_reschedule
  * @copyright  2026 Juan Pablo de Castro

@@ -16,7 +16,7 @@
 
 /**
  * Create the custom field definition used by effort persistence.
- *
+ * @package   local_reschedule
  * @copyright 2026 Juan Pablo de Castro
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

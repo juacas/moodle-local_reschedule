@@ -194,6 +194,70 @@ final class kuet_adapter_test extends advanced_testcase {
     }
 
     /**
+     * Older KUET versions update sessions through the public model API.
+     */
+    public function test_save_kuet_session_without_facade_update_method(): void {
+        $this->resetAfterTest(true);
+        global $DB;
+
+        if (!$DB->get_manager()->table_exists('kuet') || !$DB->get_manager()->table_exists('kuet_sessions')) {
+            $this->markTestSkipped('mod_kuet tables not installed.');
+        }
+
+        $course = $this->getDataGenerator()->create_course();
+        $kuet = $this->getDataGenerator()->create_module('kuet', ['course' => $course->id]);
+        $generator = $this->getDataGenerator()->get_plugin_generator('mod_kuet');
+        $sessionid = $generator->create_session($kuet, (object)[
+            'name' => 'Legacy API Session',
+            'kuetid' => $kuet->id,
+            'sessionmode' => 'podium_programmed',
+            'automaticstart' => 0,
+            'status' => 0,
+            'startdate' => 0,
+            'enddate' => 0,
+            'sessiontime' => 0,
+            'questiontime' => 10,
+        ]);
+
+        $cm = get_coursemodule_from_instance('kuet', $kuet->id, $course->id, false, MUST_EXIST);
+        $kuetapi = new \mod_kuet\kuet((int)$cm->id);
+        $session = null;
+        foreach ($kuetapi->get_sessions() as $candidate) {
+            if ((int)$candidate->get('id') === $sessionid) {
+                $session = $candidate;
+                break;
+            }
+        }
+        $this->assertNotNull($session);
+
+        $adapter = new class ($course) extends kuet_adapter {
+            /**
+             * Expose the compatibility path for this test.
+             *
+             * @param object $session KUET session.
+             * @param int $newstart New start timestamp.
+             * @param int $newend New end timestamp.
+             * @return bool
+             */
+            public function update_using_legacy_api(object $session, int $newstart, int $newend): bool {
+                return $this->update_session_schedule(new \stdClass(), $session, $newstart, $newend);
+            }
+        };
+
+        $newstart = time() + 7200;
+        $newend = time() + 10800;
+        $this->assertTrue($adapter->update_using_legacy_api($session, $newstart, $newend));
+
+        $updated = $DB->get_record('kuet_sessions', ['id' => $sessionid], '*', MUST_EXIST);
+        $this->assertSame($newstart, (int)$updated->startdate);
+        $this->assertSame($newend, (int)$updated->enddate);
+        $this->assertSame(1, (int)$updated->automaticstart);
+        $this->assertSame(1, (int)$updated->status);
+        $this->assertSame('Legacy API Session', $updated->name);
+        $this->assertSame('podium_programmed', $updated->sessionmode);
+    }
+
+    /**
      * Parent KUET schedule is derived and is not persisted on the activity row.
      */
     public function test_save_kuet_parent(): void {

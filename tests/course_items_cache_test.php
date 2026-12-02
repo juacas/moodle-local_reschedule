@@ -17,7 +17,6 @@
 namespace local_reschedule;
 
 use advanced_testcase;
-use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Tests the application cache for extracted course items.
@@ -26,11 +25,10 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @copyright 2026 Juan Pablo de Castro
  * @license http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-#[CoversClass(course_items_cache::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(course_items_cache::class)]
 final class course_items_cache_test extends advanced_testcase {
     /**
      * Verify cache variants are separated and invalidated per course.
-     *
      */
     public function test_course_items_cache_lifecycle(): void {
         $this->resetAfterTest();

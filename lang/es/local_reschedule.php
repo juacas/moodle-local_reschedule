@@ -220,6 +220,7 @@ $string['pluginname'] = 'Replanificador de Actividades';
 $string['privacy:metadata'] = 'El replanificador no almacena datos personales. Los cambios de fecha se guardan en los módulos de actividad correspondientes.';
 $string['readonlynotice'] = 'Vista de solo lectura. Active el modo de edición para reprogramar actividades.';
 $string['reschedule'] = 'Replanificar fechas';
+$string['reschedule:viewglobalreport'] = 'Ver el informe de carga de trabajo entre cursos';
 $string['rescheduledesc'] = 'Arrastre las actividades o ajuste sus extremos de inicio y fin para sincronizar la secuencia dentro del periodo del curso.';
 $string['reschedulefromdatefield'] = 'Abrir esta actividad en Reschedule';
 $string['reschedulemodule'] = 'Replanificar este {$a}';

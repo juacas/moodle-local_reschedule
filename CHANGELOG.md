@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.5
+## 1.2.5 - 2026-12-02
 
 ### Added
 
@@ -10,11 +10,18 @@
   capability defaults during Moodle's normal plugin upgrade.
 - Added automatic vertical scaling to the global report's aggregate effort
   timeline. Student timelines share the aggregate maximum for comparison.
+- Added a Moodle Plugin CI matrix covering Moodle 4.5 and 5.3 with the supported
+  PHP and database combinations, including PHPUnit, Behat and code-quality
+  checks.
 
 ### Fixed
 
 - Replaced Forum assessment date labels that referenced nonexistent core
   strings with the Reschedule language strings.
+- Kept KUET session scheduling compatible with versions that predate
+  `kuet::update_session_schedule()`. The adapter now falls back to KUET's public
+  session model API while preserving the complete session configuration.
+- Corrected accumulated Moodle coding-style issues across the PHP codebase.
 
 ## 1.2.4 - 2026-11-05
 

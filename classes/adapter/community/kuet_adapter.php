@@ -167,52 +167,49 @@ class kuet_adapter extends base_adapter {
     }
 
     /**
-     * Update a session through the newest KUET API available.
+     * Update a KUET session using the best public module API available.
      *
-     * KUET releases bundled with Moodle 4.5 expose the session model service
-     * but predate the narrower update_session_schedule() facade. Preserve the
-     * existing form values when using that older public service.
+     * Recent KUET versions expose update_session_schedule() on their facade.
+     * Older supported versions only expose the model's save_session() method,
+     * so pass that API a complete copy of the session to avoid resetting any
+     * unrelated settings.
      *
      * @param object $kuetapi KUET module API.
      * @param object $session KUET session returned by the module API.
      * @param int $newstart New start timestamp.
      * @param int $newend New end timestamp.
+     * @return bool Whether the session was updated.
      */
-    private function update_session_schedule(object $kuetapi, object $session, int $newstart, int $newend): void {
+    protected function update_session_schedule(
+        object $kuetapi,
+        object $session,
+        int $newstart,
+        int $newend
+    ): bool {
+        $sessionid = (int)$session->get('id');
         if (method_exists($kuetapi, 'update_session_schedule')) {
-            $kuetapi->update_session_schedule((int)$session->get('id'), $newstart, $newend);
-            return;
+            return $kuetapi->update_session_schedule($sessionid, $newstart, $newend);
         }
 
-        $fields = [
-            'name',
-            'anonymousanswer',
-            'sessionmode',
-            'sgrade',
-            'mandatoryattendance',
-            'countdown',
-            'showgraderanking',
-            'randomquestions',
-            'randomanswers',
-            'showfeedback',
-            'showfinalgrade',
-            'timemode',
-            'sessiontime',
-            'questiontime',
-            'groupings',
-        ];
-        $data = (object)['sessionid' => (int)$session->get('id')];
-        foreach ($fields as $field) {
-            $data->{$field} = $session->get($field);
+        $sessionsclass = \mod_kuet\models\sessions::class;
+        if (
+            !class_exists($sessionsclass) || !method_exists($sessionsclass, 'save_session') ||
+                !method_exists($session, 'to_record')
+        ) {
+            return false;
         }
+
+        $data = $session->to_record();
+        $data->sessionid = $sessionid;
         $data->startdate = $newstart;
         $data->enddate = $newend;
+        $data->timemodified = time();
         $data->automaticstart = $newstart > 0 && $newend > 0 ? 1 : 0;
-        $data->status = (int)$session->get('status');
-        if ($data->status === 0 && $newstart > time()) {
-            $data->status = 1;
+        if ((int)$session->get('status') === $sessionsclass::SESSION_FINISHED && $newstart > time()) {
+            $data->status = $sessionsclass::SESSION_ACTIVE;
         }
-        \mod_kuet\models\sessions::save_session($data);
+
+        return $sessionsclass::save_session($data) === $sessionid;
     }
 
     /**
@@ -330,8 +327,9 @@ class kuet_adapter extends base_adapter {
             if (!$kuetapi || !$session || !$session->is_programmed_mode()) {
                 return;
             }
-
-            $this->update_session_schedule($kuetapi, $session, $newstart, $newend);
+            if (!$this->update_session_schedule($kuetapi, $session, $newstart, $newend)) {
+                throw new \coding_exception('The installed mod_kuet version cannot update session schedules.');
+            }
 
             // Trigger core cm update so caches and completion reflect the change.
             $cm = $this->get_cm('kuet', (int)$session->get('kuetid'));

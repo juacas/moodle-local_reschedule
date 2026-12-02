@@ -28,7 +28,10 @@ use local_reschedule\adapter\core\workshop_adapter;
  * @copyright  2026 Juan Pablo de Castro
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(assign_adapter::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(choice_adapter::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(forum_adapter::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(workshop_adapter::class)]
 final class core_adapters_test extends \advanced_testcase {
     /**
      * The local adapter owns date fields and semantic validation for migrated modules.
