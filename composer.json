@@ -1,0 +1,34 @@
+{
+    "name": "juacas/moodle-local_reschedule",
+    "description": "Interactive course activity rescheduling, workload planning and timeline tools for Moodle.",
+    "type": "moodle-local",
+    "license": "GPL-3.0-or-later",
+    "keywords": [
+        "moodle",
+        "moodle-plugin",
+        "reschedule",
+        "gantt",
+        "workload"
+    ],
+    "homepage": "https://juacas.github.io/moodle-local_reschedule/",
+    "authors": [
+        {
+            "name": "Juan Pablo de Castro",
+            "email": "juan.pablo.de.castro@gmail.com",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/juacas/moodle-local_reschedule/issues",
+        "source": "https://github.com/juacas/moodle-local_reschedule",
+        "docs": "https://juacas.github.io/moodle-local_reschedule/"
+    },
+    "require": {
+        "php": ">=8.1",
+        "moodle/moodle": ">=4.5 <6.0",
+        "moodle/composer-installer": "^1.0"
+    },
+    "extra": {
+        "installer-name": "reschedule"
+    }
+}

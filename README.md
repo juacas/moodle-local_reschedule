@@ -179,7 +179,13 @@ The optional `effort` estimator overrides the activity type's default. `{"model"
 - Moodle 4.5 or higher (the plugin declares Moodle 4.5 as its minimum version).
 
 ### Installation steps
-1. Clone or copy the plugin folder into the `local/` directory of your Moodle installation:
+1. After the repository has been registered on Packagist, install it on a Composer-managed Moodle site from the Moodle project root:
+   ```bash
+   composer require juacas/moodle-local_reschedule
+   ```
+   The site project must allow and require `moodle/composer-installer`, which places the package in `local/reschedule`. Composer uses the repository tags as package versions; `composer.json` deliberately does not duplicate the release number from `version.php`.
+
+   Alternatively, clone or copy the plugin folder into the `local/` directory of your Moodle installation:
    ```bash
    git clone https://github.com/juacas/moodle-local_reschedule.git local/reschedule # Or copy the package
    # Location must be: {moodle_root}/local/reschedule
@@ -208,6 +214,8 @@ npx grunt rollup:dist --root=public/local/reschedule
 ### Project website and releases
 
 The public project website is maintained in `website/` and published automatically to GitHub Pages when changes reach `main`.
+
+The repository is ready for Packagist as `juacas/moodle-local_reschedule`. For the first publication, submit `https://github.com/juacas/moodle-local_reschedule` in Packagist and enable its GitHub update hook. Packagist obtains package versions from Git tags, so each released tag must contain `composer.json`; no separate Composer version is maintained.
 
 To submit a plugin release to the Moodle Marketplace, create and push a tag matching `v*`, for example:
 
